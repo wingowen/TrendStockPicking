@@ -10,6 +10,7 @@
 | `picks_<YYYYMMDD>.json` | 机器读：闸门 / 漏斗 / 名单 / 观察池 / 产业链池交集 |
 | `preview_<YYYYMMDD>.json` | 快速扫描原始结果（Mac 无 westock 时的替代口径） |
 | `LATEST.md` | 人读：最新一份，可直接贴到聊天或笔记 |
+| `universe.csv` | 3054 只股票清单（含行业）；没有 `market.db` 的机器靠它取股票池 |
 
 ## 两个生产口径
 

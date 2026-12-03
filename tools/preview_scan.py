@@ -11,6 +11,7 @@
 输出：daily/preview_<date>.json，并打印漏斗计数
 """
 import argparse
+import csv
 import json
 import sqlite3
 import urllib.request
@@ -137,8 +138,15 @@ def main():
     ap.add_argument("--date")
     a = ap.parse_args()
 
-    con = sqlite3.connect(DB)
-    meta = {r[0]: (r[1], r[2]) for r in con.execute("select code,name,industry from stocks")}
+    if DB.exists():
+        con = sqlite3.connect(DB)
+        meta = {r[0]: (r[1], r[2]) for r in con.execute("select code,name,industry from stocks")}
+        uni_src = "market.db"
+    else:
+        # 无本地库时（如云主机/裸克隆）退回随仓库发布的清单快照
+        with open(OUT / "universe.csv", encoding="utf-8", newline="") as f:
+            meta = {r["code"]: (r["name"], r["industry"]) for r in csv.DictReader(f)}
+        uni_src = "daily/universe.csv"
     codes = [c for c in meta if c.startswith(BOARD_PREFIX) and "ST" not in (meta[c][0] or "").upper()]
 
     with ThreadPoolExecutor(8) as ex:
@@ -205,6 +213,7 @@ def main():
         "regime": reg,
         "indicesExtra": idx_extra,
         "gate": {"openAllowed": gate, "rule": "仅强市开仓（v3 冻结）"},
+        "universe": uni_src,
         "coverage": f"{len(ok)} / {len(codes)} 只取到≥32 根K线（来源 {src}）",
         "funnel": {"screened": len(codes), "evaluated": len(ok), "passed": len(passed),
                    "watch": len(watch)},
