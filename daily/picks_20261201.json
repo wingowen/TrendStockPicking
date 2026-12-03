@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-01",
+  "dateYmd": "20261201",
+  "snapshot": "20261201.json",
+  "generated": "2026-12-03T12:27:47+08:00",
+  "regime": {
+    "label": "震荡",
+    "score": 70,
+    "note": "均线与动量不一致，信号需板块强度配合"
+  },
+  "gate": {
+    "openAllowed": false,
+    "rule": "仅强市开仓（v3 冻结）"
+  },
+  "indices": {
+    "上证指数": {
+      "close": 3653.22,
+      "chg": -0.58
+    },
+    "深证成指": {
+      "close": 11001.46,
+      "chg": -1.37
+    },
+    "创业板指": {
+      "close": 2469.09,
+      "chg": -2.88
+    },
+    "沪深300": {
+      "close": 4082.27,
+      "chg": -0.7799999999999999
+    }
+  },
+  "funnel": {
+    "screened": 173,
+    "evaluated": 16,
+    "passed": 11,
+    "rejected": 162,
+    "confirmed": 4
+  },
+  "counts": {
+    "picks": 0,
+    "passed": 11,
+    "watch": 25,
+    "rejected": 162
+  },
+  "list": [],
+  "watch": [
+    {
+      "code": "601179",
+      "name": "中国西电",
+      "industry": "电力设备",
+      "board": "主板",
+      "level": 10.53,
+      "close": 10.54,
+      "gainPct": 0.1,
+      "daysAbove": 2,
+      "breakoutDate": "20261130",
+      "volRatio": 1.9,
+      "amountYi": 11.94,
+      "retest": "pull",
+      "sector": "弱",
+      "sectorScore": 25,
+      "score": null,
+      "concepts": [
+        "第四代半导体",
+        "量子通信"
+      ],
+      "inIndustryPool": false,
+      "poolChain": null,
+      "poolNode": null
+    },
+    {
+      "code": "002025",
+      "name": "航天电器",
+      "industry": "国防军工",
+      "board": "主板",
+      "level": 58.6,
+      "close": 59.47,
+      "gainPct": 1.49,
+      "daysAbove": 2,
+      "breakoutDate": "20261130",
+      "volRatio": 1.88,
+      "amountYi": 12.12,
+      "retest": "pull",
+      "sector": "弱",
+      "sectorScore": 25,
+      "score": null,
+      "concepts": [
+        "液冷超充",
+        "铜缆高速连接器"
+      ],
+      "inIndustryPool": false,
+      "poolChain": null,
+      "poolNode": null
+    },
+    {
+      "code": "002653",
+      "name": "海思科",
+      "industry": "医药生物",
+      "board": "主板",
+      "level": 59.12,
+      "close": 60.26,
+      "gainPct": 1.92,
+      "daysAbove": 2,
+      "breakoutDate": "20261130",
+      "volRatio": 1.86,
+      "amountYi": 6.34,
+      "retest": "pull",
+      "sector": "弱",
+      "sectorScore": 25,
+      "score": null,
+      "concepts": [
+        "西部大开发",
+        "股权激励"
+      ],
+      "inIndustryPool": false,
+      "poolChain": null,
+      "poolNode": null
+    },
+    {
+      "code": "002925",
+      "name": "盈趣科技",
+      "industry": "电子",
+      "board": "主板",
+      "level": 19.3,
+      "close": 19.45,
+      "gainPct": 0.78,
+      "daysAbove": 2,
+      "breakoutDate": "20261130",
+      "volRatio": 1.73,
+      "amountYi": 2.62,
+      "retest": "pull",
+      "sector": "强",
+      "sectorScore": 75,
+      "score": null,
+      "concepts": [
+        "摩尔线程概念",
+        "电子烟"
+      ],
+      "inIndustryPool": false,
+      "poolChain": null,
+      "poolNode": null
+    },
+    {
+      "code": "600998",
+      "name": "九州通",
+      "industry": "医药生物",
+      "board": "主板",
+      "level": 5.25,
+      "close": 5.34,
+      "gainPct": 1.66,
+      "daysAbove": 2,
+      "breakoutDate": "20261130",
+      "volRatio": 1.79,
+      "amountYi": 3.48,
+      "retest": "pull",
+      "sector": "弱",
+      "sectorScore": 25,
+      "score": null,
+      "concepts": [
+        "阿里概念",
+        "医疗信息化"
+      ],
+      "inIndustryPool": false,
+      "poolChain": null,
+      "poolNode": null
+    },
+    {
+      "code": "601601",
+      "name": "中国太保",
+      "industry": "非银金融",
+      "board": "主板",
+      "level": 33.23,
+      "close": 33.95,
+      "gainPct": 2.18,
+      "daysAbove": 2,
+      "breakoutDate": "20261130",
+      "volRatio": 1.82,
+      "amountYi": 23.06,
+      "retest": "pull",
+      "sector": "弱",
+      "sectorScore": 0,
+      "score": null,
+      "concepts": [
+        "保险概念",
+        "蚂蚁金服概念"
+      ],
+      "inIndustryPool": false,
+      "poolChain": null,
+      "poolNode": null
+    }
+  ],
+  "emptyReason": "当日闸门为「震荡」：v3 冻结口径只在强市开仓，通过漏斗的 11 只全部降级为观察，不出名单。",
+  "poolOverlap": [],
+  "poolError": null,
+  "discipline": {
+    "entry": "信号次日开盘买；高开 >9.5% 或低开 >3% 放弃",
+    "exit": "收盘自峰值回撤 25% 或满 120 个交易日，次日开盘卖；不设个股止损",
+    "size": "10 仓上限，每仓 10% 权益；净值回撤 10% 半仓、15% 停止新开仓",
+    "capacity": "平均持仓 86 天 × 10 仓 → 每年最多约 28 笔，只吃得下信号的 1%",
+    "expectation": "样本外 86 笔：胜率 45.3%、单笔中位 −2.79%、top3 贡献 86% 利润"
+  },
+  "source": "wencai/breakout-data 快照（腾讯自选股日线，本地 market.db）",
+  "disclaimer": "仅为概率排序的记录，不构成投资建议"
+}

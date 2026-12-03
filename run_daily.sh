@@ -18,4 +18,7 @@ echo "[2/3] 补行业、不复权收盘、深证成指/创业板指"
 echo "[3/3] 生成面板数据"
 "$PY" build_panel_from_db.py --days 30
 
+echo "[4/4] 生成每日清单（daily/LATEST.md）"
+"$PY" tools/daily_picks.py
+
 echo "完成：打开 breakout-panel.html 查看"
