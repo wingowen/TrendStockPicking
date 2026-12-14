@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "mode": "close",
-  "generated": "2026-12-14T08:16:43+00:00",
+  "generated": "2026-12-03T16:00:41+08:00",
   "regime": {
     "label": "震荡",
     "note": "均线与动量不一致，信号需板块强度配合",
@@ -28,10 +28,10 @@
     "rule": "仅强市开仓（v3 冻结）"
   },
   "universe": "daily/universe.csv",
-  "coverage": "3053 / 3054 只取到≥32 根K线（来源 {'tx_qfq': 2785, 'sina_raw': 269}）",
+  "coverage": "3048 / 3054 只取到≥32 根K线（来源 {'sina_raw': 3049, 'none': 5}）",
   "funnel": {
     "screened": 3054,
-    "evaluated": 3053,
+    "evaluated": 3048,
     "passed": 46,
     "watch": 31
   },
@@ -603,5 +603,5 @@
     }
   ],
   "note": "预览口径：只复刻硬条件（突破位/量比/站稳/涨幅/主板/非ST），未复刻板块强度、概念与冻结排序分",
-  "source": "腾讯 qfq 日K / 新浪日K 回落（{'tx_qfq': 2785, 'sina_raw': 269}）"
+  "source": "腾讯 qfq 日K / 新浪日K 回落（{'sina_raw': 3049, 'none': 5}）"
 }
