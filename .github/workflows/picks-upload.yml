@@ -1,0 +1,36 @@
+name: picks-upload
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/picks-upload.yml"
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          set -e
+          curl -fsSL --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/LATEST.md https://aka.doubaocdn.com/s/IoAK8lu8OZ
+          curl -fsSL --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/picks_20261216.json https://aka.doubaocdn.com/s/vSwE3wdWfj
+          curl -fsSL --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/preview_20261216.json https://aka.doubaocdn.com/s/PMARRVGK1c
+          md5sum /tmp/LATEST.md /tmp/picks_20261216.json /tmp/preview_20261216.json
+      - name: Verify
+        run: |
+          set -e
+          echo "95fa6750e13ec0ccdc896e828dd84844  /tmp/LATEST.md" | md5sum -c -
+          echo "c100f54da7ecc70174e65cdcbfd9bf4d  /tmp/picks_20261216.json" | md5sum -c -
+          echo "4a867040f1bbf464dea33860947147f8  /tmp/preview_20261216.json" | md5sum -c -
+      - name: Commit
+        run: |
+          cp /tmp/LATEST.md daily/LATEST.md
+          cp /tmp/picks_20261216.json daily/picks_20261216.json
+          cp /tmp/preview_20261216.json daily/preview_20261216.json
+          git config user.name "wingo-bot"
+          git config user.email "bot@wingo.local"
+          git add daily/LATEST.md daily/picks_20261216.json daily/preview_20261216.json
+          git commit -m "bot: picks 2026-12-16 preview [skip ci]" || echo "no change"
+          git push
