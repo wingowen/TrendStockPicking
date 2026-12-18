@@ -1,0 +1,35 @@
+name: picks-upsert
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/picks-upsert.yml"
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          set -e
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/LATEST.md https://aka.doubaocdn.com/s/zMu3iKNUQj
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/picks.json https://aka.doubaocdn.com/s/okeK52oK2C
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/preview.json https://aka.doubaocdn.com/s/VRGAaxQwBc
+      - name: Verify
+        run: |
+          set -e
+          echo "e8f004e9ccba20883c287fc944e34423  /tmp/LATEST.md" | md5sum -c -
+          echo "21c69f46d784a5c8907eb3389a6e7117  /tmp/picks.json" | md5sum -c -
+          echo "3b42a576ed17de73a738edcf85e33636  /tmp/preview.json" | md5sum -c -
+      - name: Commit
+        run: |
+          cp /tmp/LATEST.md daily/LATEST.md
+          cp /tmp/picks.json daily/picks_20261218.json
+          cp /tmp/preview.json daily/preview_20261218.json
+          git config user.name "wingo-bot"
+          git config user.email "bot@wingo.local"
+          git add daily/LATEST.md daily/picks_20261218.json daily/preview_20261218.json
+          git commit -m "bot: breakout picks 2026-12-18 (preview) [skip ci]" || echo "no change"
+          git push
